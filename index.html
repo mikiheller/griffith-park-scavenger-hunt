@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1a2f1a">
+    <title>Asher's Travel Town Adventure</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-decoration"></div>
+    
+    <header>
+        <h1>🚂 Asher's Travel Town Adventure 🚂</h1>
+        <p class="subtitle">Find all 15 treasures hidden in the park!</p>
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <span class="progress-text" id="progress-text">0 / 15 found</span>
+        </div>
+    </header>
+
+    <main class="card-grid">
+        <!-- Card 1: The Dedication Rock -->
+        <div class="card-container" data-id="1">
+            <div class="card">
+                <div class="card-front">
+                    <div class="card-number">1</div>
+                    <span class="stop-badge">Stop KK</span>
+                    <h2>The Dedication Rock</h2>
+                    <p class="card-description">A stone or plaque that makes it feel like you're "officially entering" Travel Town.</p>
+                    <div class="card-icon">🪨</div>
+                </div>
+                <div class="card-back">
+                    <div class="found-checkmark">✓</div>
+                    <p class="found-text">I found it!</p>
+                    <p class="tap-hint">Tap again to learn more</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2: Iron Mike -->
+        <div class="card-container" data-id="2">
+            <div class="card">
+                <div class="card-front">
+                    <div class="card-number">2</div>
+                    <span class="stop-badge">Stop LL</span>
+                    <h2>Iron Mike</h2>
+                    <p class="card-description">A statue of a worker (often labeled Iron Mike).</p>
+                    <div class="card-icon">🗽</div>
+                </div>
+                <div class="card-back">
+                    <div class="found-checkmark">✓</div>
+                    <p class="found-text">I found it!</p>
+                    <p class="tap-hint">Tap again to learn more</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3: Mariposa -->
+        <div class="card-container" data-id="3">
+            <div class="card">
+                <div class="card-front">
+                    <div class="card-number">3</div>
+                    <span class="stop-badge">Stop A</span>
+                    <h2>No. 1 "Mariposa"</h2>
+                    <p class="card-description">A smaller, classic "storybook" steam engine with a name: Mariposa.</p>
+                    <div class="card-icon">🚂</div>
+                </div>
+                <div class="card-back">
+                    <div class="found-checkmark">✓</div>
+                    <p class="found-text">I found it!</p>
+                    <p class="tap-hint">Tap again to learn more</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 4: Southern Pacific 3025 -->
+        <div class="card-container" data-id="4">
+            <div class="card">
+                <div class="card-front">
+                    <div class="card-number">4</div>
+                    <span class="stop-badge">Stop V</span>
+                    <h2>Southern Pacific 3025</h2>
+                    <p class="card-description">A big steam locomotive where the driving wheels are enormous.</p>
+                    <div class="card-icon">⚙️</div>
+                </div>
+                <div class="card-back">
+                    <div class="found-checkmark">✓</div>
+                    <p class="found-text">I found it!</p>
+                    <p class="tap-hint">Tap again to learn more</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 5: Electra -->
+        <div class="card-container" data-id="5">
+            <div class="card">
+                <div class="card-front">
+                    <div class="card-number">5</div>
+                    <span class="stop-badge">Stop I</span>
+                    <h2>"Electra"</h2>
+                    <p class="card-description">A boxy electric locomotive with distinctive sloped ends.</p>
+                    <div class="card-icon">⚡</div>
+                </div>
+                <div class="card-back">
+                    <div class="found-checkmark">✓</div>
+                    <p class="found-text">I found it!</p>
+                    <p class="tap-hint">Tap again to learn more</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 6: Rio Vista Waiting Station -->
+        <div class="card-container" data-id="6">
+            <div class="card">
+                <div class="card-front">
+                    <div class="card-number">6</div>
+                    <span class="stop-badge">Stop RV</span>
+                    <h2>Rio Vista Waiting Station</h2>
+                    <p class="card-description">A small wooden "mini station" shelter.</p>
+                    <div class="card-icon">🏚️</div>
+                </div>
+                <div class="card-back">
+                    <div class="found-checkmark">✓</div>
+                    <p class="found-text">I found it!</p>
+                    <p class="tap-hint">Tap again to learn more</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 7: San Francisco Cable Car -->
+        <div class="card-container" data-id="7">
+            <div class="card">
+                <div class="card-front">
+                    <div class="card-number">7</div>
+                    <span class="stop-badge">Stop SF</span>
+                    <h2>SF Cable Car No. 21</h2>
+                    <p class="card-description">A cable car (not a trolley) — often with a classic San Francisco look.</p>
+                    <div class="card-icon">🚃</div>
+                </div>
+                <div class="card-back">
+                    <div class="found-checkmark">✓</div>
+                    <p class="found-text">I found it!</p>
+                    <p class="tap-hint">Tap again to learn more</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 8: Arcadia Freight Depot -->
+        <div class="card-container" data-id="8">
+            <div class="card">
+                <div class="card-front">
+                    <div class="card-number">8</div>
+                    <span class="stop-badge">Stop AD</span>
+                    <h2>Arcadia Freight Depot</h2>
+                    <p class="card-description">A small building that looks like an old station/depot.</p>
+                    <div class="card-icon">🏛️</div>
+                </div>
+                <div class="card-back">
+                    <div class="found-checkmark">✓</div>
+                    <p class="found-text">I found it!</p>
+                    <p class="tap-hint">Tap again to learn more</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 9: Motorcar M.177 -->
+        <div class="card-container" data-id="9">
+            <div class="card">
+                <div class="card-front">
+                    <div class="card-number">9</div>
+                    <span class="stop-badge">Stop JJ</span>
+                    <h2>The "Doodlebug"</h2>
+                    <p class="card-description">A rail vehicle that looks more like a self-contained car than a locomotive + cars.</p>
+                    <div class="card-icon">🚐</div>
+                </div>
+                <div class="card-back">
+                    <div class="found-checkmark">✓</div>
+                    <p class="found-text">I found it!</p>
+                    <p class="tap-hint">Tap again to learn more</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 10: Shay Locomotive -->
+        <div class="card-container" data-id="10">
+            <div class="card">
+                <div class="card-front">
+                    <div class="card-number">10</div>
+                    <span class="stop-badge">Stop S</span>
+                    <h2>The Shay Locomotive</h2>
+                    <p class="card-description">A steam locomotive where the "power path" looks mechanical and gear-heavy.</p>
+                    <div class="card-icon">🔧</div>
+                </div>
+                <div class="card-back">
+                    <div class="found-checkmark">✓</div>
+                    <p class="found-text">I found it!</p>
+                    <p class="tap-hint">Tap again to learn more</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 11: Heisler Locomotive -->
+        <div class="card-container" data-id="11">
+            <div class="card">
+                <div class="card-front">
+                    <div class="card-number">11</div>
+                    <span class="stop-badge">Stop R</span>
+                    <h2>The Heisler Locomotive</h2>
+                    <p class="card-description">Another geared steam locomotive — but not the same design as the Shay.</p>
+                    <div class="card-icon">🏔️</div>
+                </div>
+                <div class="card-back">
+                    <div class="found-checkmark">✓</div>
+                    <p class="found-text">I found it!</p>
+                    <p class="tap-hint">Tap again to learn more</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 12: American Crane -->
+        <div class="card-container" data-id="12">
+            <div class="card">
+                <div class="card-front">
+                    <div class="card-number">12</div>
+                    <span class="stop-badge">Stop GG</span>
+                    <h2>American Crane No. 1887</h2>
+                    <p class="card-description">A huge crane that rides on rails.</p>
+                    <div class="card-icon">🏗️</div>
+                </div>
+                <div class="card-back">
+                    <div class="found-checkmark">✓</div>
+                    <p class="found-text">I found it!</p>
+                    <p class="tap-hint">Tap again to learn more</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 13: Boxcar 30036 -->
+        <div class="card-container" data-id="13">
+            <div class="card">
+                <div class="card-front">
+                    <div class="card-number">13</div>
+                    <span class="stop-badge">Stop K</span>
+                    <h2>Boxcar 30036</h2>
+                    <p class="card-description">A classic boxcar with big sliding doors.</p>
+                    <div class="card-icon">📦</div>
+                </div>
+                <div class="card-back">
+                    <div class="found-checkmark">✓</div>
+                    <p class="found-text">I found it!</p>
+                    <p class="tap-hint">Tap again to learn more</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 14: Santa Fe Snack Car -->
+        <div class="card-container" data-id="14">
+            <div class="card">
+                <div class="card-front">
+                    <div class="card-number">14</div>
+                    <span class="stop-badge">Stop W</span>
+                    <h2>Santa Fe Snack Car</h2>
+                    <p class="card-description">A passenger car with a raised "hump" along the roofline (a clerestory).</p>
+                    <div class="card-icon">🍿</div>
+                </div>
+                <div class="card-back">
+                    <div class="found-checkmark">✓</div>
+                    <p class="found-text">I found it!</p>
+                    <p class="tap-hint">Tap again to learn more</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 15: The Little Nugget -->
+        <div class="card-container" data-id="15">
+            <div class="card">
+                <div class="card-front">
+                    <div class="card-number">15</div>
+                    <span class="stop-badge">Stop LN</span>
+                    <h2>The Little Nugget</h2>
+                    <p class="card-description">A passenger car labeled The Little Nugget.</p>
+                    <div class="card-icon">✨</div>
+                </div>
+                <div class="card-back">
+                    <div class="found-checkmark">✓</div>
+                    <p class="found-text">I found it!</p>
+                    <p class="tap-hint">Tap again to learn more</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for reading more -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <button class="modal-close" id="modal-close">✕</button>
+            <h2 class="modal-title" id="modal-title"></h2>
+            <div class="modal-content" id="modal-content"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Made with ❤️ for Asher's adventure at Griffith Park</p>
+        <button class="reset-btn" id="reset-btn">Reset All Progress</button>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

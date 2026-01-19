@@ -120,39 +120,70 @@ function initializeCards() {
     
     cards.forEach(container => {
         const id = parseInt(container.dataset.id);
+        const searchTerm = container.dataset.search;
         
         // Mark already-found items
         if (found.includes(id)) {
             container.classList.add('found');
         }
         
-        // Click handler
-        container.addEventListener('click', () => handleCardClick(container, id));
+        // "I found it!" button handler
+        const foundBtn = container.querySelector('.btn-found');
+        if (foundBtn) {
+            foundBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                handleFoundClick(container, id);
+            });
+        }
+        
+        // "I need a clue" button handler
+        const clueBtn = container.querySelector('.btn-clue');
+        if (clueBtn) {
+            clueBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openGoogleImageSearch(searchTerm);
+            });
+        }
+        
+        // Card back click handler (to show modal)
+        const cardBack = container.querySelector('.card-back');
+        if (cardBack) {
+            cardBack.addEventListener('click', () => {
+                showModal(id);
+                
+                // If card is flipped but not yet marked as found, mark it
+                if (container.classList.contains('flipped') && !container.classList.contains('found')) {
+                    container.classList.remove('flipped');
+                    container.classList.add('found');
+                    addFoundItem(id);
+                    updateProgress();
+                }
+            });
+        }
+        
+        // Also allow clicking found cards to see the info again
+        container.addEventListener('click', (e) => {
+            if (container.classList.contains('found') && !e.target.closest('.btn-found') && !e.target.closest('.btn-clue')) {
+                showModal(id);
+            }
+        });
     });
     
     updateProgress();
 }
 
-// ===== Card Click Handler =====
-function handleCardClick(container, id) {
-    const isFlipped = container.classList.contains('flipped');
-    const isFound = container.classList.contains('found');
+// ===== Button Handlers =====
+function handleFoundClick(container, id) {
+    if (container.classList.contains('found')) return;
     
-    if (!isFlipped && !isFound) {
-        // First click: flip the card
-        container.classList.add('flipped');
-    } else if (isFlipped || isFound) {
-        // Second click (or clicking found card): show modal
-        showModal(id);
-        
-        // If not already found, mark as found
-        if (!isFound) {
-            container.classList.remove('flipped');
-            container.classList.add('found');
-            addFoundItem(id);
-            updateProgress();
-        }
-    }
+    // Flip the card
+    container.classList.add('flipped');
+}
+
+function openGoogleImageSearch(searchTerm) {
+    const query = encodeURIComponent(`Travel Town Transportation Museum ${searchTerm}`);
+    const url = `https://www.google.com/search?tbm=isch&q=${query}`;
+    window.open(url, '_blank');
 }
 
 // ===== Modal Functions =====
